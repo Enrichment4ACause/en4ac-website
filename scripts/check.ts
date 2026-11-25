@@ -15,6 +15,10 @@ for(const width of [1440,980,390]){
   assert.equal(await page.locator('.theme-one').count(),1);
   assert.equal(await page.locator('.switcher').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Site overflows at ${width}px`);
+  for(const image of await page.locator('img').all()){
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(image=>image instanceof HTMLImageElement?image.decode():Promise.resolve());
+  }
   assert(await page.locator('img').evaluateAll(images=>images.every(image=>image instanceof HTMLImageElement&&image.complete&&image.naturalWidth>0)));
 
   await page.locator('.project-card').first().click();
@@ -45,6 +49,20 @@ for(const width of [1440,980,390]){
     assert.equal(await page.locator('.blog-grid a').count(),postCount);
   }
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Blog overflows at ${width}px`);
+  if(width<=980) await page.getByRole('button',{name:'Toggle navigation'}).click();
+  await page.getByRole('link',{name:'Projects',exact:true}).click();
+  await page.waitForURL(/\/projects$/);
+  assert.equal(await page.locator('h1').innerText(),'Projects');
+  const projectLinks=page.locator('.blog-grid a');
+  assert(await projectLinks.count()>0,'No project pages were built from GitHub');
+  const projectTitle=await projectLinks.first().locator('h2').innerText();
+  await projectLinks.first().click();
+  await page.waitForURL(/\/projects\/.+/);
+  assert.equal(await page.locator('h1').innerText(),projectTitle);
+  assert.match(await page.getByRole('link',{name:'View this project on GitHub'}).getAttribute('href')??'',/^https:\/\/github\.com\/Enrichment4ACause\//);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Project page overflows at ${width}px`);
+  await page.getByRole('link',{name:'All projects'}).click();
+  await page.waitForURL(/\/projects$/);
   if(width<=980) await page.getByRole('button',{name:'Toggle navigation'}).click();
   await page.getByRole('link',{name:'Our purpose'}).click();
   await page.waitForURL(/\/#about$/);

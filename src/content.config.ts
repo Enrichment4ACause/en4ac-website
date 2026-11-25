@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { githubProjects, projectSchema } from './lib/github-projects';
 
 // One markdown file in src/content/blog is one post.
 // cover is a site path such as /images/blog/photo.jpg. Leave it blank for a gradient.
@@ -29,4 +30,7 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// One page per public project repo on GitHub, built from its README.
+const projects = defineCollection({ loader: githubProjects(), schema: projectSchema });
+
+export const collections = { blog, projects };

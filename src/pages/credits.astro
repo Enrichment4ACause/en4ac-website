@@ -1,0 +1,31 @@
+---
+import BlogPage from '../layouts/BlogPage.astro';
+import sources from '../../public/images/mmc-sources.json';
+import imageSources from '../../public/images/image-sources.json';
+const activePhotos = new Map([
+  ['mmc-switch-cutout.png', 'Low Profile Switch'],
+  ['mmc-joystick.png', 'Oak Compact Joystick'],
+  ['mmc-connect-board.jpg', 'Connect Board'],
+]);
+const photos = sources.images.filter(image => activePhotos.has(image.file));
+const representative = imageSources.images.find(image => image.file === 'eanes-connect-four.jpg');
+---
+<BlogPage page="credits" title="Photo credits | Enrichment For A Cause" description="Sources and licenses for En4AC project photography.">
+  <article class="credits-page section wrap">
+    <h1>Photo credits</h1>
+    <p>The workshop and MakeWater kit photographs are supplied by Enrichment For A Cause.</p>
+    <section>
+      <h2>Makers Making Change</h2>
+      <p>Device designs and photographs: {sources.credit}. Licensed under <a href={sources.license}>Creative Commons Attribution-ShareAlike 4.0</a>.</p>
+      <ul>{photos.map(photo => <li><a href={photo.source}>{activePhotos.get(photo.file)} original photograph</a>.
+        {photo.changes !== 'None' && <> {photo.changes}.</>} Resized and converted to WebP for this site.
+      </li>)}</ul>
+    </section>
+    {representative && <section>
+      <h2>Representative Connect Four photograph</h2>
+      <p>Photograph by {representative.credit}. This shows a reference game, not the En4AC build.</p>
+      <p><a href={representative.source}>Connect Four original photograph</a>. Licensed under <a href={representative.license}>Creative Commons Attribution-ShareAlike 2.0</a>. {representative.changes}. Resized and converted to WebP.</p>
+    </section>}
+    <a class="text-link" href="/#projects">Back to projects</a>
+  </article>
+</BlogPage>

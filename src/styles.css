@@ -13,7 +13,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 /* The club's own mark: navy, teal, amber, and silver. */
 .brand-logo{width:54px;height:54px;object-fit:contain;flex-shrink:0}footer .brand-logo{width:44px;height:44px}
-.theme-one{--ink:#003f78;--paper:#f7f9fb;--accent:#eaaa00;--teal:#006f7d;--muted:#536979;--soft:#e6eff3;--display:'Bricolage Grotesque',sans-serif}
+.theme-one{--ink:#003f78;--paper:#f7f9fb;--accent:#eaaa00;--teal:#006f7d;--muted:#536979;--soft:#e6eff3;--display:'DM Sans',sans-serif}
 .theme-one .header{border-color:#003f7820}.theme-one .logo-dot{color:#028793}
 .theme-one .button{background:var(--teal)}
 .theme-one .intro-chip{color:#005e6b;border-color:#b8d5dc;background:#e7f2f4}
@@ -203,3 +203,61 @@ footer{padding-top:30px;padding-bottom:34px}
 .blog-body pre code{font-size:14px}
 @media(max-width:760px){.blog-post.section{padding:48px 6% 72px}.blog-body{font-size:17px}}
 @media(max-width:980px) and (min-width:761px){.mobile-menu{display:grid;place-items:center;border:0;background:transparent;padding:5px}.nav{display:none}.nav.open{display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;background:var(--paper);color:var(--ink);padding:24px;box-shadow:0 12px 20px #0002;border-radius:8px;gap:22px;z-index:6}.header .join-split{margin-left:auto}}
+
+/* Readability corrections preserve the existing section and image grids. */
+.theme-one .project-info p,
+.theme-one .about-section p:not(.about-lead),
+.theme-one .case-study p{font-size:16px}
+.theme-one .hero-footnote p,.theme-one .skill-tags span{font-size:13px}
+.theme-one footer,.theme-one footer>a:not(.logo){font-size:14px}
+.theme-one .copyright{color:var(--muted);opacity:1}
+.theme-one footer>a:not(.logo){min-height:44px}
+.theme-one .text-link{min-height:44px;font-size:13px}
+.theme-one :is(button,a):focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.theme-one .join-section :is(button,a):focus-visible{outline-color:#fff}
+.theme-one .club-stat{flex-direction:column;flex-wrap:nowrap;gap:5px;font-size:32px}
+.theme-one .club-stat strong,.theme-one .club-stat span{letter-spacing:0;text-align:center}
+.theme-one .club-stat strong{font-variant-numeric:tabular-nums}
+.theme-one .club-stat span{font-size:18px}
+.theme-one .project-visual .mmc-photo-connect img{object-fit:contain}
+.theme-one .project-info h3 svg{flex-shrink:0}
+.theme-one .project-card{display:flex;flex-direction:column;min-width:0}
+.theme-one .project-card .project-visual{width:100%;flex-shrink:0}
+.theme-one .project-info{width:100%}
+.theme-one .modal-close{width:44px;height:44px;display:grid;place-items:center}
+.theme-one .modal h2{padding-right:14px}
+.theme-one .modal{max-height:calc(100dvh - 32px);overflow-y:auto}
+.theme-one .case-study>figure{margin:0;min-width:0}
+.theme-one .case-study>figure>img{width:100%;height:370px;border-radius:8px;object-position:center 43%}
+.theme-one .case-study figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.blog-page>footer{margin-top:auto}
+.credits-page h1{font-size:36px;letter-spacing:0}
+.credits-page h2{font-size:24px;letter-spacing:0;margin-bottom:16px}
+.credits-page section{margin:32px 0;max-width:760px}
+.credits-page p,.credits-page li{font-size:16px;line-height:1.7;color:var(--muted)}
+.credits-page li+li{margin-top:12px}
+.credits-page a:not(.text-link){text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){
+  .header .mobile-menu{order:3;width:44px;height:44px;flex:0 0 44px;padding:10px}
+  .header .join-split{margin-left:auto}
+  .header .nav.open{top:calc(100% + 8px);gap:4px;padding:14px 24px}
+  .header .nav a{display:flex;align-items:center;min-height:44px}
+}
+@media(max-width:760px){
+  .theme-one .club-stat{font-size:25px}
+  .theme-one .club-stat span{font-size:14px}
+  .theme-one .case-study>figure>img{height:290px}
+}
+@media(max-width:370px){
+  .header .join-split{width:108px}
+  .theme-one .hero-one h1{font-size:48px}
+  .theme-one .club-stat{padding-inline:4px}
+}
+@media(hover:none),(pointer:coarse){
+  .theme-one .button:hover{transform:none;box-shadow:none}
+}
+/* Partner rings use each organization's own brand color, like the first three marks. */
+.partner-marks>.partner-mark-tepri{border:2px solid #f28a1e;padding:3px}
+.partner-marks>.partner-mark-bcwk{border:2px solid #1f2f8c;padding:3px}
+.partner-marks>.partner-mark-cpath{border:2px solid #1b7a3a;padding:3px}
+.partner-marks>.partner-mark-follow-the-beep{border:2px solid #b3202a;padding:3px}
