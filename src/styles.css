@@ -261,3 +261,10 @@ footer{padding-top:30px;padding-bottom:34px}
 .partner-marks>.partner-mark-bcwk{border:2px solid #1f2f8c;padding:3px}
 .partner-marks>.partner-mark-cpath{border:2px solid #1b7a3a;padding:3px}
 .partner-marks>.partner-mark-follow-the-beep{border:2px solid #b3202a;padding:3px}
+/* About page: founder portraits. */
+.about-page h1{font-size:clamp(28px,3vw,36px)}
+.founder-grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:28px}
+.founder img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--soft)}
+.founder h2{margin-top:16px;font-size:22px;letter-spacing:-.02em}
+.founder p{margin-top:4px;font-size:16px;color:var(--muted)}
+@media(max-width:640px){.founder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.founder h2{font-size:18px}.founder p{font-size:14px}}
