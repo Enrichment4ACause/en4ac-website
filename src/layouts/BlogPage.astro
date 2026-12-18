@@ -1,9 +1,11 @@
 ---
-import { Header, SiteFooter } from '../components/Site.tsx';
+// Layout for every page except the homepage: header, main content, footer.
+import { Header, type SitePage } from '../components/Header.tsx';
+import SiteFooter from '../components/SiteFooter.astro';
 import Base from './Base.astro';
 
 interface Props {
-  page?: 'blog' | 'projects' | 'credits' | 'about';
+  page?: Exclude<SitePage, 'home'>;
   title: string;
   description: string;
 }
@@ -12,7 +14,7 @@ const { title, description, page = 'blog' } = Astro.props;
 ---
 
 <Base title={title} description={description}>
-  <div class="site theme-one blog-page">
+  <div class="site inner-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <Header client:load page={page} />
     <main id="main">

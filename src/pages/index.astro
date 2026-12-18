@@ -1,11 +1,159 @@
 ---
-import Site from '../components/Site.tsx';
 import Base from '../layouts/Base.astro';
+import CadCarousel from '../components/CadCarousel';
+import CircuitTraces from '../components/CircuitTraces.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { Header, JoinButton } from '../components/Header.tsx';
+import { images, responsiveImage } from '../lib/images';
+import { partners, schools, stats, work, type WorkImage } from '../lib/home';
+import imageSources from '../../public/images/image-sources.json';
+
+// Source widths follow the strip's height and each photo's aspect ratio.
+const landscape = '(max-width: 860px) 24rem, 44rem';
+const portrait = '(max-width: 860px) 14rem, 25rem';
+const teamPhotos = [
+  { image: responsiveImage('workshop', landscape), alt: 'Members assembling electronics kits around classroom tables' },
+  { image: responsiveImage('team', portrait), alt: 'A project team huddled over phones and a tablet' },
+  { image: responsiveImage('meeting', landscape), alt: 'A full club meeting in a bright classroom' },
+  { image: responsiveImage('research', portrait), alt: 'Overhead view of members researching on tablets and laptops' },
+] as const;
+
+// Props for a project row image. Photos get srcset; renders, drawings and screenshots are single files.
+// Attribution for a borrowed photo, from image-sources.json. Only entries with a credit need one.
+function photoCredit(image: WorkImage) {
+  if (image.kind !== 'photo') return undefined;
+  const source = imageSources.images.find(entry => entry.file === images[image.name].file);
+  return source && 'credit' in source ? source : undefined;
+}
+
+function workImage(image: WorkImage) {
+  if (image.kind === 'photo') return { ...responsiveImage(image.name, '(max-width: 860px) 92vw, 52vw'), class: 'cover', style: image.position && `object-position:${image.position}` };
+  return { src: image.src, width: image.width, height: image.height, class: image.fit, style: image.position && `object-position:${image.position}` };
+}
 ---
 
 <Base
-  title="Enrichment For A Cause | Put your skills to good use"
-  description="Enrichment For A Cause connects student teams with nonprofit projects. Build something useful, learn with your team, and support your community."
+  title="Enrichment For A Cause | Built by students, used by people who need it"
+  description="Enrichment For A Cause is a student engineering club that designs, prints, wires and codes tools for nonprofits."
 >
-  <Site client:load />
+  <div class="site home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <CircuitTraces />
+    <Header client:load page="home" />
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <ul class="schools" aria-label="Member schools">
+            {schools.map(school => (
+              <li style={`--h:${school.height}rem;--w:${(school.height * school.aspect).toFixed(3)}rem;--m:url(${school.mark})`}>
+                <a class="school-mark" href={school.url} title={school.name} target="_blank" rel="noreferrer">
+                  <img src={school.colorMark} alt={school.name} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <h1 id="hero-title">Built by students. <span>Used by people who need it.</span></h1>
+          <p class="hero-sub">A student engineering club that designs, prints, wires and codes tools for nonprofits.</p>
+          <a class="btn btn-dark" href="#projects">See our projects</a>
+        </div>
+        <CadCarousel client:load />
+      </section>
+
+      <!-- Partner marquee: the list renders twice so the track can slide one copy's width and wrap without a seam.
+           The copy is hidden from assistive tech and out of the tab order. Pauses on hover and keyboard focus;
+           reduced motion drops the copy and shows one still row. -->
+      <section class="partner-band" aria-labelledby="partners-title">
+        <p id="partners-title">Organizations we’re working with</p>
+        <div class="partner-marquee">
+          <div class="partner-track">
+            {[false, true].map(copy => (
+              <ul class="partner-set" aria-hidden={copy ? 'true' : undefined}>
+                {partners.map(partner => (
+                  <li>
+                    <a href={partner.url} target="_blank" rel="noreferrer" tabindex={copy ? -1 : undefined}>
+                      <img src={partner.logo} alt={copy ? '' : partner.name} width={partner.width} height={partner.height} style={`width:${partner.width / 16}rem;height:${partner.height / 16}rem`} decoding="async" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <span class="chip">About us</span>
+        <h2 id="about-title">
+          En4AC puts student teams on real problems <span class="muted">for nonprofits, then hands over what they build so it keeps working after we leave.</span>
+        </h2>
+        <div class="stats" role="region" aria-label="Our club in numbers">
+          {stats.map(stat => (
+            <p><strong>{stat.value}</strong><span>{stat.label}</span></p>
+          ))}
+        </div>
+      </section>
+
+      <section class="work" id="projects" aria-labelledby="work-title">
+        <div class="work-head">
+          <h2 id="work-title">Selected work. <span>Photos, renders and drawings from the bench.</span></h2>
+          <p>Every project has a partner, a student team, and a handoff. <a href="/projects">Read every project write-up</a></p>
+        </div>
+        {work.map(item => {
+          const image = workImage(item.image);
+          const photo = item.image.kind === 'photo' ? item.image : undefined;
+          const source = photo && imageSources.images.find(entry => entry.file === images[photo.name].file);
+          return (
+            <article class="work-row" id={item.id} aria-labelledby={`${item.id}-title`}>
+              <div class:list={['work-image', item.image.kind === 'file' && item.image.fit === 'contain' && 'is-drawing']}>
+                <img {...image} alt={item.alt} loading="lazy" decoding="async" />
+                {item.image.kind === 'photo' && item.image.note && (() => {
+                  const credit = photoCredit(item.image);
+                  return (
+                    <span class="image-note">
+                      {item.image.note}{credit && <>. Photo by <a href={credit.source}>{credit.credit}</a>, <a href={credit.license}>CC BY-SA 2.0</a></>}
+                    </span>
+                  );
+                })()}
+              </div>
+              <div class="work-text">
+                <div>
+                  <h3 id={`${item.id}-title`}>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+                <dl class="facts">
+                  {item.facts.map(([label, value]) => <><dt>{label}</dt><dd>{value}</dd></>)}
+                </dl>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <section class="closing" id="get-involved" aria-labelledby="closing-title">
+        <div class="closing-text">
+          <div>
+            <span class="chip chip-light">For nonprofits</span>
+            <h2 id="closing-title">Have a project? <span>We have a team for it.</span></h2>
+            <p>Tell us what your nonprofit needs. We'll talk about the skills, scope and student team that could help.</p>
+          </div>
+          <div class="closing-actions">
+            <a class="btn btn-light" href="mailto:enrichment4acause@gmail.com">enrichment4acause@gmail.com</a>
+            <JoinButton client:load label="Join En4AC" placement="footer" />
+          </div>
+        </div>
+        <div class="team-marquee" role="region" aria-label="Club photos" tabindex="0">
+          <div class="team-track">
+            {[false, true].map(copy => (
+              <div class="team-set" aria-hidden={copy ? 'true' : undefined}>
+                {teamPhotos.map(photo => (
+                  <img {...photo.image} alt={copy ? '' : photo.alt} fetchpriority="low" />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
 </Base>
