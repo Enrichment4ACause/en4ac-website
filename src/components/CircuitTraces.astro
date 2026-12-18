@@ -1,0 +1,36 @@
+---
+// Circuit-board traces behind the homepage header and hero, echoing the club's PCB work.
+// Drawn 1:1 on a 2600-unit canvas centered on the page, so traces keep their size on wide screens
+// and the outer ones run off both edges. Static; colors come from --trace and --pad.
+---
+
+<svg class="traces" viewBox="-600 0 2600 760" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+  <g class="t" fill="none" stroke-width="1.2">
+    <path d="M-600 230 H200 Q214 230 214 244 V330 H380"></path>
+    <path d="M-600 300 H120 Q134 300 134 314 V470 H300 Q314 470 314 484 V620"></path>
+    <path d="M70 0 V150 Q70 164 84 164 H340"></path>
+    <path d="M-600 560 H180 Q194 560 194 546 V420 H330"></path>
+    <path d="M2000 210 H1200 Q1186 210 1186 224 V320 H1020"></path>
+    <path d="M2000 290 H1290 Q1276 290 1276 304 V450 H1110 Q1096 450 1096 464 V560"></path>
+    <path d="M1330 0 V140 Q1330 154 1316 154 H1060"></path>
+    <path d="M2000 520 H1230 Q1216 520 1216 506 V400 H1060"></path>
+    <path d="M380 330 H460"></path>
+    <path d="M1020 320 H940"></path>
+  </g>
+  <g class="p">
+    <rect x="372" y="318" width="34" height="24" rx="5"></rect>
+    <rect x="320" y="152" width="40" height="24" rx="5"></rect>
+    <rect x="294" y="460" width="40" height="22" rx="5"></rect>
+    <rect x="1004" y="308" width="34" height="24" rx="5"></rect>
+    <rect x="1046" y="142" width="40" height="24" rx="5"></rect>
+    <rect x="1060" y="388" width="34" height="24" rx="5"></rect>
+    <rect x="186" y="542" width="18" height="18" rx="9"></rect>
+    <rect x="1176" y="196" width="22" height="22" rx="11"></rect>
+  </g>
+  <g class="d">
+    <circle cx="384" cy="330" r="1.6"></circle><circle cx="394" cy="330" r="1.6"></circle>
+    <circle cx="1016" cy="320" r="1.6"></circle><circle cx="1026" cy="320" r="1.6"></circle>
+    <circle cx="334" cy="164" r="1.6"></circle><circle cx="346" cy="164" r="1.6"></circle>
+    <circle cx="1060" cy="154" r="1.6"></circle><circle cx="1072" cy="154" r="1.6"></circle>
+  </g>
+</svg>
