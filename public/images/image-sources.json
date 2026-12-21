@@ -16,6 +16,66 @@
       "file": "eanes-mark.png",
       "source": "https://www.eanesisd.net/uploaded/themes/default/images/EISDlogoWEB_Final.png",
       "changes": "Cropped to the Eanes mark"
+    },
+    {
+      "file": "tepri-logo.png",
+      "source": "https://tepri.org/wp-content/uploads/2022/06/Untitled-design-1-e1749833538776.png",
+      "changes": "Trimmed and resized; white background removed"
+    },
+    {
+      "file": "bcwk-logo.png",
+      "source": "https://bayoucitywaterkeeper.org/wp-content/uploads/2022/10/bcwk-2023-02-1024x408.png",
+      "changes": "Trimmed and resized"
+    },
+    {
+      "file": "cpath-logo.png",
+      "source": "https://cpathtexas.org/wp-content/uploads/2026/01/cropped-CPATH-Logo-full-text.jpg",
+      "changes": "Trimmed, resized, and converted to PNG; white background removed"
+    },
+    {
+      "file": "follow-the-beep-logo.png",
+      "source": "https://primary.jwwb.nl/public/n/f/a/temp-yzjineicbgsvbmcxvkzx/follow-the-beep-logo-high-dmewg2.png",
+      "changes": "Trimmed and resized; white background removed"
+    },
+    {
+      "file": "eanes-logo.png",
+      "source": "https://www.eanesisd.net/uploaded/themes/default/images/EISDlogoWEB_Final.png",
+      "changes": "Trimmed"
+    },
+    {
+      "file": "schools/roundrock.png",
+      "source": "https://cmsv2-assets.apptegy.net/uploads/27557/logo/30370/logo_RRHS_web.png",
+      "changes": "Converted to a one-color silhouette for the homepage school row"
+    },
+    {
+      "file": "schools/roundrock-color.png",
+      "source": "https://cmsv2-assets.apptegy.net/uploads/27557/logo/30370/logo_RRHS_web.png",
+      "changes": "Trimmed and resized for the school link"
+    },
+    {
+      "file": "schools/westlake.png",
+      "source": "https://resources.finalsite.net/images/f_auto,q_auto/v1784737753/eanesisdnet/zhnbjdhmie1kyqkqj2dl/Austin-Westlake-Chaparrals3-large.png",
+      "changes": "Trimmed and converted to a one-color silhouette for the homepage school row"
+    },
+    {
+      "file": "schools/westlake-color.png",
+      "source": "https://resources.finalsite.net/images/f_auto,q_auto/v1784737753/eanesisdnet/zhnbjdhmie1kyqkqj2dl/Austin-Westlake-Chaparrals3-large.png",
+      "changes": "Trimmed and resized for the school link"
+    },
+    {
+      "file": "schools/lasa.png",
+      "source": "https://www.austinisd.org/sites/default/files/schools/campus-logos/LASA-500_0.svg",
+      "changes": "Shield cropped from the campus logo and converted to a one-color silhouette"
+    },
+    {
+      "file": "schools/lasa-color.png",
+      "source": "https://www.austinisd.org/sites/default/files/schools/campus-logos/LASA-500_0.svg",
+      "changes": "Shield cropped and resized for the school link"
+    },
+    {
+      "file": "work/texas-community-lens.webp",
+      "source": "https://github.com/Enrichment4ACause/en4ac-texas-datacenter-map/blob/main/artifacts/dashboard-desktop.png",
+      "changes": "Converted to WebP"
     }
   ]
 }
